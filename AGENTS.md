@@ -33,14 +33,14 @@ Pipeline: document text → `parseComment` (regex AST) → `getPlatformInfo` (ty
 | --- | --- |
 | `src/index.ts` | `activate()`: reads `uni-highlight.platform` config, merges builtin + custom labels, registers the folding/hover providers and the two commands |
 | `src/getVscodeRange.ts` | `Ranges` class — module-level mutable state (`platformInfo`/`platformList` are statics); every `new Ranges()` recomputes highlights and toggles the `uni.hasComment` context key |
-| `src/parseComment/` | `constants/regex.ts` matches comment lines; `parsePlatform` splits multi-platform `A \|\| B` |
+| `src/parseComment/` | `constants/regex.ts` matches comment lines and shared `\|\|`/`&&`/`!` operators; `parsePlatform` splits platform expressions; `parseComment` emits operator tokens for highlighting |
 | `src/getPlatformInfo.ts` | AST → `PlatformInfo[]`; known platforms carry a color, unknown ones become `unPlatform` |
 | `src/transformPlatform.ts` | String offsets → `vscode.Range[]` grouped into prefix / per-color platform / unknown |
 | `src/setPlatformColor.ts` | One decoration type per color; unknown platforms get a dashed underline with a hover suggesting the Levenshtein-closest platform (`utils/findClosestPlatform.ts`) |
-| `src/CommentFoldingRangeProvider.ts` | Folding ranges for `#ifdef`/`#ifndef`…`#endif` pairs; `.uvue`/`.uts` files are blacklisted |
+| `src/CommentFoldingRangeProvider.ts` | Folding ranges for `#ifdef`/`#ifndef`…`#endif` pairs; `.uvue`/`.uts` files are blacklisted because the uni-app x language service folds them |
 | `src/foldOtherPlatformComment.ts` | Quick pick → `editor.fold`/`editor.unfold` around the chosen platform |
 | `src/HoverProvider.ts` | Hover on a platform token shows its configured label |
-| `src/builtinPlatforms.ts` | The 27 builtin platforms (colors + Chinese labels); user config overrides merge on top |
+| `src/builtinPlatforms.ts` | The 28 builtin platforms (colors + Chinese labels, including `VUE3-VAPOR`); user config overrides merge on top |
 | `src/constants/patterns.ts` | Document selectors (15 file extensions) and `foldBlacklist` |
 
 ## Conventions
