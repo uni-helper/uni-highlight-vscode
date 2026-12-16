@@ -1,4 +1,4 @@
-import { COMMENT_PRE, commentPreReg } from '../constants'
+import { COMMENT_PRE, commentPreReg, platformOperatorReg } from '../constants'
 import { parsePlatform } from './parsePlatform'
 
 export function parseComment(code: string) {
@@ -39,24 +39,21 @@ export function parseComment(code: string) {
       if (!platforms)
         continue
 
-      if (platforms.length > 1) {
-        const orRex = /\|\|/g
-        const orResult = [
-          ...platform.matchAll(orRex),
-        ]
-        const offset = index + self.indexOf(_platform) + 1
-        orResult.forEach((element) => {
-          const orStart = offset + element.index!
-          const orEnd = orStart + 2
-          commentAST.push({
-            start: orStart,
-            end: orEnd,
-            type: 'prefix',
-            row: element[0],
-            line: lineNumber,
-          })
+      const operatorResult = [
+        ...platform.matchAll(platformOperatorReg),
+      ]
+      const offset = index + self.indexOf(_platform) + _platform.indexOf(platform)
+      operatorResult.forEach((element) => {
+        const operatorStart = offset + element.index!
+        const operatorEnd = operatorStart + element[0].length
+        commentAST.push({
+          start: operatorStart,
+          end: operatorEnd,
+          type: 'prefix',
+          row: element[0],
+          line: lineNumber,
         })
-      }
+      })
       platforms.forEach((element) => {
         const platformStart = self.indexOf(element) + index
         const platformEnd = platformStart + element.length

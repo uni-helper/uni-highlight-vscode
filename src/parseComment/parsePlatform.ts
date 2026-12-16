@@ -1,7 +1,6 @@
-import { commentSufReg } from '../constants'
+import { commentSufReg, platformOperatorReg } from '../constants'
 
 export function parsePlatform(platform: string, commentPre: string): string[] {
-  let platforms: string[]
   if (commentPre !== '//') {
     const PlatformResult = [
       ...platform.matchAll(commentSufReg),
@@ -12,15 +11,8 @@ export function parsePlatform(platform: string, commentPre: string): string[] {
     platform = _platform.trim()
   }
 
-  if (platform.includes('||')) {
-    platforms = platform.split('||').map(item => item.trim())
-  }
-
-  else {
-    platforms = [
-      platform.trim(),
-    ]
-  }
-
-  return platforms
+  return platform
+    .split(platformOperatorReg)
+    .map(item => item.trim())
+    .filter(Boolean)
 }

@@ -1,6 +1,7 @@
 // src/builtinPlatforms.ts
 export const builtinPlatforms: Record<string, { color: string, label: string }> = {
   'VUE3': { color: '#41b883', label: 'Vue 3' },
+  'VUE3-VAPOR': { color: '#41b883', label: 'Vue 3 蒸汽模式' },
   'VUE2': { color: '#41b883', label: 'Vue 2' },
   'UNI-APP-X': { color: '#2b9939', label: 'Uni-App X' },
   'APP': { color: '#80bd00', label: 'App' },
