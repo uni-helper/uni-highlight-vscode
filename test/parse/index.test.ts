@@ -179,4 +179,22 @@ describe('parseComment', () => {
     const code = 'APP-PLUS || APP-PLUS-NVUE'
     expect(parsePlatform(code, '//')).toStrictEqual(['APP-PLUS', 'APP-PLUS-NVUE'])
   })
+  it('should parse && and ! operators', () => {
+    expect(parsePlatform('APP && !VUE3-VAPOR', '//')).toStrictEqual(['APP', 'VUE3-VAPOR'])
+    expect(parsePlatform('!APP || WEB', '//')).toStrictEqual(['APP', 'WEB'])
+    expect(parsePlatform('APP && VUE3-VAPOR */', '/*')).toStrictEqual(['APP', 'VUE3-VAPOR'])
+
+    const code = '\n    // #ifdef APP && !VUE3-VAPOR\n    // #endif\n'
+    const comments = parseComment(code)
+    expect(comments?.map(({ row, type }) => `${type}:${row}`)).toEqual([
+      'prefix:#ifdef',
+      'prefix:&&',
+      'prefix:!',
+      'platform:APP',
+      'platform:VUE3-VAPOR',
+      'prefix:#endif',
+    ])
+    for (const item of comments ?? [])
+      expect(code.slice(item.start, item.end)).toBe(item.row)
+  })
 })

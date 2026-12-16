@@ -121,6 +121,13 @@ describe('getPlatformInfo', () => {
       ]
     `)
   })
+  it('recognizes VUE3-VAPOR and combined conditions', () => {
+    const code = '\n// #ifdef APP && !VUE3-VAPOR\n// #endif\n'
+    const result = getPlatformInfo(code)
+    expect(result.find(item => item.row === 'APP')).toMatchObject({ type: 'platform', color: '#80bd00' })
+    expect(result.find(item => item.row === 'VUE3-VAPOR')).toMatchObject({ type: 'platform', color: '#41b883' })
+    expect(result.some(item => item.type === 'unPlatform')).toBe(false)
+  })
   it('be OK with ||', () => {
     const code = `
     // #ifdef PLATFORM_IOS || PLATFORM_ANDROID
