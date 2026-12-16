@@ -30,6 +30,4 @@ jobs:
 
       - run: pnpx @vscode/vsce publish --oidc
 
-      - run: pnpx ovsx publish
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      - run: pnpx ovsx publish --trusted-publishing
